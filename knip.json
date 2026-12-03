@@ -6,7 +6,9 @@
     "src/components/**/*.tsx",
     "src/lib/**/*.ts"
   ],
-  "project": ["src/**/*.{ts,tsx}"],
+  "project": [
+    "src/**/*.{ts,tsx}"
+  ],
   "ignore": [
     "**/*.test.{ts,tsx}",
     "**/*.spec.{ts,tsx}",
@@ -15,8 +17,6 @@
   ],
   "ignoreDependencies": [
     "tailwindcss",
-    "eslint",
-    "eslint-config-next",
     "postcss"
   ]
 }

@@ -6,20 +6,16 @@ import { APP_NAME, DEEP_LINK_SCHEME } from '@/lib/constants';
 
 function RecoverEmailContent() {
   const searchParams = useSearchParams();
-  const [status, setStatus] = useState<'loading' | 'redirecting' | 'fallback'>(
-    'loading'
-  );
   const oobCode = searchParams.get('oobCode');
   const continueUrl = searchParams.get('continueUrl');
+  const [status, setStatus] = useState<'loading' | 'redirecting' | 'fallback'>(
+    () => (oobCode ? 'redirecting' : 'fallback')
+  );
 
   useEffect(() => {
-    if (!oobCode) {
-      setStatus('fallback');
-      return;
-    }
+    if (!oobCode) return;
 
     // Try to deep link to the mobile app
-    setStatus('redirecting');
 
     // Construct deep link URL
     const params = new URLSearchParams();
@@ -30,12 +26,14 @@ function RecoverEmailContent() {
     const deepLink = `${DEEP_LINK_SCHEME}auth?${params.toString()}`;
 
     // Attempt deep link
-    window.location.href = deepLink;
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- opens the app's custom URL scheme, not a Next.js page
+    window.location.assign(deepLink);
 
     // Fallback after 3 seconds if deep link doesn't work
-    setTimeout(() => {
+    const timerId = setTimeout(() => {
       setStatus('fallback');
     }, 3000);
+    return () => clearTimeout(timerId);
   }, [oobCode, continueUrl]);
 
   if (status === 'loading') {
@@ -94,7 +92,8 @@ function RecoverEmailContent() {
 
             <button
               onClick={() =>
-                (window.location.href = `${DEEP_LINK_SCHEME}recover`)
+                // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- opens the app's custom URL scheme, not a Next.js page
+                window.location.assign(`${DEEP_LINK_SCHEME}recover`)
               }
               className="bg-gradient-to-r from-primary to-primary-light hover:opacity-80 text-navy-deep font-semibold py-3 px-6 rounded-lg transition-all duration-200 mb-4 w-full"
             >
