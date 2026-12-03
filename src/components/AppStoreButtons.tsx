@@ -5,17 +5,8 @@ interface AppStoreButtonsProps {
   align?: 'left' | 'center';
 }
 
-export default function AppStoreButtons({
-  showComingSoon = true,
-  appStoreUrl,
-  playStoreUrl,
-  align = 'center',
-}: AppStoreButtonsProps) {
-  const alignmentClasses =
-    align === 'left'
-      ? 'justify-start items-start'
-      : 'justify-center items-center';
-  const AppStoreButton = ({ isComingSoon }: { isComingSoon: boolean }) => (
+function AppStoreButton({ isComingSoon }: { isComingSoon: boolean }) {
+  return (
     <div className={isComingSoon ? 'group' : 'group cursor-pointer'}>
       <div
         className={`bg-black rounded-lg px-6 py-3 flex items-center space-x-3 transition-colors min-w-48 ${!isComingSoon ? 'hover:bg-gray-800' : ''}`}
@@ -43,8 +34,10 @@ export default function AppStoreButtons({
       </div>
     </div>
   );
+}
 
-  const PlayStoreButton = ({ isComingSoon }: { isComingSoon: boolean }) => (
+function PlayStoreButton({ isComingSoon }: { isComingSoon: boolean }) {
+  return (
     <div className={isComingSoon ? 'group' : 'group cursor-pointer'}>
       <div
         className={`bg-black rounded-lg px-6 py-3 flex items-center space-x-3 transition-colors min-w-48 ${!isComingSoon ? 'hover:bg-gray-800' : ''}`}
@@ -76,7 +69,18 @@ export default function AppStoreButtons({
       </div>
     </div>
   );
+}
 
+export default function AppStoreButtons({
+  showComingSoon = true,
+  appStoreUrl,
+  playStoreUrl,
+  align = 'center',
+}: AppStoreButtonsProps) {
+  const alignmentClasses =
+    align === 'left'
+      ? 'justify-start items-start'
+      : 'justify-center items-center';
   if (showComingSoon) {
     return (
       <div className={`flex flex-col sm:flex-row gap-4 ${alignmentClasses}`}>

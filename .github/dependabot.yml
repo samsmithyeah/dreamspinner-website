@@ -10,6 +10,18 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    # Majors the toolchain can't take yet. Remove an entry to start getting
+    # PRs for it again.
+    ignore:
+      # eslint-config-next's plugins (react, import, jsx-a11y) only support ESLint 9.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint only supports TypeScript < 6.1.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Types should match the Node version we run (CI and Vercel), not the latest.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       # Auto-merged when CI passes.
       npm-minor-patch:

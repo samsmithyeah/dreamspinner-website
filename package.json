@@ -7,8 +7,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
@@ -17,25 +17,27 @@
     "fix-all": "npm run format && npm run lint:fix && npm run typecheck && npm run knip"
   },
   "dependencies": {
-    "@next/third-parties": "^15.5.6",
+    "@next/third-parties": "^16.5.0",
     "@opentelemetry/api": "^1.10.0",
-    "firebase": "^12.1.0",
-    "firebase-admin": "^13.5.0",
-    "next": "15.5.29",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.29",
+    "eslint-config-next": "16.5.0",
     "knip": "^5.65.0",
     "prettier": "^3.10.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

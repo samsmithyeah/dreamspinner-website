@@ -10,7 +10,7 @@ function VerifyEmailContent() {
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<
     'loading' | 'verifying' | 'success' | 'redirecting' | 'fallback' | 'error'
-  >('loading');
+  >(() => (searchParams.get('oobCode') ? 'verifying' : 'fallback'));
   const [error, setError] = useState<string>('');
   const oobCode = searchParams.get('oobCode');
   const continueUrl = searchParams.get('continueUrl');
@@ -19,13 +19,9 @@ function VerifyEmailContent() {
     let isCancelled = false;
     let timerId: ReturnType<typeof setTimeout>;
 
-    if (!oobCode) {
-      setStatus('fallback');
-      return;
-    }
+    if (!oobCode) return;
 
     // First verify the email with Firebase
-    setStatus('verifying');
 
     applyActionCode(auth, oobCode)
       .then(() => {

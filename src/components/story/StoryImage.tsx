@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 
 interface StoryImageProps {
@@ -19,11 +19,15 @@ export function StoryImage({
   const [aspectRatio, setAspectRatio] = useState<string>('1 / 1');
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Reset loading state when imageUrl or pageNumber changes
-  useEffect(() => {
+  // Reset loading state when imageUrl or pageNumber changes (adjusting
+  // state during render, as React recommends, rather than in an effect)
+  const imageKey = `${pageNumber}|${imageUrl}`;
+  const [prevImageKey, setPrevImageKey] = useState(imageKey);
+  if (imageKey !== prevImageKey) {
+    setPrevImageKey(imageKey);
     setImageLoading(true);
     setImageError(false);
-  }, [imageUrl, pageNumber]);
+  }
 
   if (!imageUrl) return null;
 
@@ -46,7 +50,8 @@ export function StoryImage({
           fill
           className={`transition-opacity duration-200 ${imageLoading ? 'opacity-0' : 'opacity-100'}`}
           style={{ objectFit: 'contain', objectPosition: 'center' }}
-          onLoadingComplete={img => {
+          onLoad={e => {
+            const img = e.currentTarget;
             setAspectRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
             setImageLoading(false);
           }}

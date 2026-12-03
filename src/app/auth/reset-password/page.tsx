@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { confirmPasswordReset } from 'firebase/auth';
 import { auth } from '../../../lib/firebase';
@@ -8,26 +8,17 @@ import { APP_NAME } from '@/lib/constants';
 
 function ResetPasswordContent() {
   const searchParams = useSearchParams();
+  const oobCode = searchParams.get('oobCode');
   const [status, setStatus] = useState<
     'loading' | 'form' | 'success' | 'error'
-  >('loading');
+  >(() => (oobCode ? 'form' : 'error'));
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState<string>(() =>
+    oobCode ? '' : 'Invalid password reset link. Please request a new one.'
+  );
   const [submitting, setSubmitting] = useState(false);
-  const oobCode = searchParams.get('oobCode');
   // const continueUrl = searchParams.get('continueUrl'); // Not used in this flow
-
-  useEffect(() => {
-    if (!oobCode) {
-      setStatus('error');
-      setError('Invalid password reset link. Please request a new one.');
-      return;
-    }
-
-    // Show the form immediately
-    setStatus('form');
-  }, [oobCode]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

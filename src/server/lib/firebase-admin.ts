@@ -1,7 +1,14 @@
-import * as admin from 'firebase-admin';
+import {
+  applicationDefault,
+  cert,
+  getApps,
+  initializeApp,
+} from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 
 // Initialize Firebase Admin SDK
-if (!admin.apps.length) {
+if (!getApps().length) {
   // In production, use service account credentials from environment variables
   // For local development, you can use Application Default Credentials or a service account JSON file
 
@@ -18,14 +25,12 @@ if (!admin.apps.length) {
     }
   })();
 
-  admin.initializeApp({
-    credential: serviceAccount
-      ? admin.credential.cert(serviceAccount)
-      : admin.credential.applicationDefault(),
+  initializeApp({
+    credential: serviceAccount ? cert(serviceAccount) : applicationDefault(),
     projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim(),
     storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET?.trim(),
   });
 }
 
-export const adminDb = admin.firestore();
-export const adminStorage = admin.storage();
+export const adminDb = getFirestore();
+export const adminStorage = getStorage();
