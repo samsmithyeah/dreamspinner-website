@@ -1,0 +1,34 @@
+# Low-maintenance setup:
+# - Security fixes arrive as soon as GitHub knows about them (independent of schedule).
+# - Routine updates run monthly, batched into as few PRs as possible.
+# - Minor/patch groups are auto-merged once CI passes (see dependabot-auto-merge.yml).
+# - Major upgrades arrive as their own PRs and wait for a human.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      # Auto-merged when CI passes.
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        update-types: [minor, patch]
+      # Next.js packages must move together, so their majors come as one PR.
+      next-major:
+        applies-to: version-updates
+        patterns: [next, eslint-config-next, "@next/*"]
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      # Auto-merged when CI passes.
+      actions:
+        patterns: ["*"]
